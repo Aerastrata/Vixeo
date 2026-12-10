@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 namespace Vixeo.Server.Seerr;
 
 /// <summary>
-/// Reverse proxy to the configured Jellyseerr/Overseerr instance. The client
+/// Reverse proxy to the configured Seerr instance. The client
 /// calls <c>/Vixeo/Seerr/{path}</c> with only its Jellyfin token; the plugin
 /// injects the Seerr API key server-side, so the key never leaves the server.
 /// On <c>POST /request</c> the calling Jellyfin user is mapped to their Seerr

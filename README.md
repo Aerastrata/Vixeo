@@ -24,7 +24,7 @@ Vixeo is a media client for your own Jellyfin server, designed for the couch:
 full-bleed artwork, a single white focus that's easy to follow from across the
 room, and navigation built entirely around a TV remote. It plays your library
 with a native hardware video path. It can also browse and request titles you
-don't own yet through Jellyseerr or Overseerr.
+don't own yet through Seerr.
 
 An optional companion server plugin, **Vixeo.Server**, adds settings that
 follow you between devices, live watch progress, server-side ratings, and a
@@ -63,7 +63,7 @@ Seerr proxy that keeps API keys off the client.
 - **Personal recommendations.** A local taste profile scores every title
   ("63% Match") and builds the *Top Picks for You* row.
 - **Discover and request.** Browse trending and upcoming titles you don't have
-  yet and request them through Jellyseerr / Overseerr, attributed to your own
+  yet and request them through Seerr, attributed to your own
   Seerr account when the companion plugin is installed.
 - **Profiles.** Quick Connect sign-in, a profile picker with custom avatars,
   per-profile maximum content rating, and an optional PIN.
@@ -82,7 +82,7 @@ sources enrich it:
 |---|---|---|
 | Library, playback, users | Jellyfin REST API | `lib/services/jellyfin_service.dart` |
 | Title logos and Discover artwork | TMDB (v3 API key) | `lib/services/tmdb_service.dart` |
-| Discover, requests | Jellyseerr / Overseerr, through the plugin proxy or a direct connection | `lib/services/seerr_service.dart` |
+| Discover, requests | Seerr, through the plugin proxy or a direct connection | `lib/services/seerr_service.dart` |
 | Trailers | YouTube | `lib/services/trailer_service.dart`, `youtube_service.dart` |
 | Ratings | MDBList, through Vixeo.Server | `lib/services/vixeo_ratings_service.dart` |
 | Preference + live sync | Vixeo.Server (SSE) | `lib/services/vixeo_sync_service.dart` |
@@ -198,8 +198,7 @@ a real TV or an Android TV emulator.
 Vixeo uses metadata and images from [TMDB](https://www.themoviedb.org/) but is
 not endorsed or certified by TMDB. Ratings come from
 [MDBList](https://mdblist.com/). Requests are handled by
-[Jellyseerr](https://github.com/Fallenbagel/jellyseerr) /
-[Overseerr](https://overseerr.dev/). The Rubik font is used under the SIL Open
+[Seerr](https://github.com/seerr-team/seerr). The Rubik font is used under the SIL Open
 Font License. Screenshots show artwork from the respective rights holders, used
 only to illustrate the app.
 

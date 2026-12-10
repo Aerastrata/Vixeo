@@ -29,7 +29,7 @@ public class PluginConfiguration : BasePluginConfiguration
     public int ProgressThrottleSeconds { get; set; } = 5;
 
     /// <summary>
-    /// Base URL of the Jellyseerr/Overseerr instance (e.g. https://seerr.example.com).
+    /// Base URL of the Seerr instance (e.g. https://seerr.example.com).
     /// When set (with a key), the client reaches Seerr through the plugin proxy
     /// and never has to hold the key itself.
     /// </summary>

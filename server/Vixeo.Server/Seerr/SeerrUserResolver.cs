@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace Vixeo.Server.Seerr;
 
 /// <summary>
-/// Maps a Jellyfin user to their Seerr user id. Jellyseerr records the Jellyfin
+/// Maps a Jellyfin user to their Seerr user id. Seerr records the Jellyfin
 /// id it imported each account from (<c>jellyfinUserId</c>); we page the Seerr
 /// user list once, build a lookup, and cache it so request attribution (SSO)
 /// costs nothing on the hot path. The cache refreshes lazily on a miss or after

@@ -7,7 +7,7 @@ Companion Jellyfin server plugin for the Vixeo client. Features:
 2. **Live sync** — a Server-Sent Events stream that pushes preference changes and
    live watch data (start / throttled progress / stop) to a user's other devices,
    sourced from Jellyfin's own `ISessionManager` playback reporting.
-3. **Seerr proxy + SSO** — proxies Jellyseerr/Overseerr so the API key never
+3. **Seerr proxy + SSO** — proxies Seerr so the API key never
    reaches the client, and attributes requests to the caller's mapped Seerr user.
 4. **Ratings** — aggregated IMDb / Rotten Tomatoes / Metacritic ratings via
    MDBList, cached server-side so the key stays put and lookups are shared.
@@ -40,7 +40,7 @@ dashboard page. The client then calls `/Vixeo/Seerr/{path}` with only its
 Jellyfin token — the plugin injects `X-Api-Key`, so the key never leaves the
 server. With **Attribute requests to the signed-in user** on, a proxied
 `POST request` is stamped with the Seerr user mapped from the caller's Jellyfin
-account (matched via Jellyseerr's `jellyfinUserId`), so requests, quotas and
+account (matched via Seerr's `jellyfinUserId`), so requests, quotas and
 approvals belong to that user rather than the key owner.
 
 ### Ratings
