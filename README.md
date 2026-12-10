@@ -52,30 +52,46 @@ keys off your devices, giving you added peace of mind.
 | ![Settings](docs/screenshots/12-settings.jpg) | |
 | **Settings** — playback, appearance, account, discovery, accessibility and more | |
 
-## Features
+## Everything you love about movie night, built around you
 
-- **Built for a remote.** Every screen is a focus grid driven by the D-pad, with
-  one consistent white selector, a slide-out side rail, and Back that always
-  does the obvious thing.
-- **Native playback.** Video plays through ExoPlayer (Media3) on a hardware
-  `SurfaceView` overlay, so even modest TV GPUs stay smooth. Audio and subtitle
-  track selection, resume, auto-skip intro with a countdown, and autoplay of the
-  next episode.
-- **Frame-rate and resolution matching** that respects the TV's own *Match
-  content frame rate* setting rather than forcing mode switches.
-- **Rich title pages.** Title logos, aggregated ratings, trailers, collections,
-  cast, and "More Like This", all in one page that reshapes itself as you move.
-- **Personal recommendations.** A local taste profile scores every title
-  ("63% Match") and builds the *Top Picks for You* row.
-- **Discover and request.** Browse trending and upcoming titles you don't have
-  yet and request them through Seerr, attributed to your own
-  Seerr account when the companion plugin is installed.
-- **Profiles.** Quick Connect sign-in, a profile picker with custom avatars,
-  per-profile maximum content rating, and an optional PIN.
-- **Sync across devices** (with Vixeo.Server): preferences follow your account,
-  and watch progress shows up live on your other screens.
-- **A phone app in progress.** A `mobile` build flavor shares the same services
-  with a touch UI in `lib/mobile/`. It's an early first slice.
+**Made for your remote**<br>
+Glide through every screen with your D-pad. A clear white selector shows where
+you are, the side rail slides out when you need it, and Back does what you'd
+expect.
+
+**Smooth, native playback**<br>
+Hardware-accelerated ExoPlayer (Media3) keeps video smooth, even on modest TVs.
+Choose your audio and subtitles, resume where you stopped, skip intros
+automatically after a countdown, and roll into the next episode.
+
+**A picture that respects your TV**<br>
+Vixeo matches frame rate and resolution while honouring your TV's "Match
+content frame rate" setting, so you stay in control.
+
+**Title pages worth exploring**<br>
+Enjoy title logos, combined ratings, trailers, collections, cast and "More Like
+This", all on one page that adapts as you move.
+
+**Picks that feel personal**<br>
+See how well each title suits you with a match score, and find your next
+favourite in Top Picks for You. Your taste profile is stored locally.
+
+**Discover and request**<br>
+Browse trending and upcoming titles that aren't in your library yet, then
+request them through Seerr. Add the companion plugin and requests are linked to
+your own Seerr account.
+
+**A space for everyone**<br>
+Sign in easily with Quick Connect and give each person a profile with a custom
+avatar, content rating limit and optional PIN.
+
+**Seamless across screens**<br>
+With Vixeo.Server, your preferences follow your account and your watch progress
+updates live on your other devices.
+
+**Coming to your phone**<br>
+A touch-friendly mobile app is in the works, powered by the same services. It's
+at an early stage, and this is just the beginning.
 
 ## How it works
 
