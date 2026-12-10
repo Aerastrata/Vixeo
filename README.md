@@ -93,11 +93,12 @@ updates live on your other devices.
 A touch-friendly mobile app is in the works, powered by the same services. It's
 at an early stage, and this is just the beginning.
 
-## How it works
+## Simple at heart, richer when you want it
 
-Vixeo talks straight to the Jellyfin API for everything a client normally does:
-sign-in, libraries, playback reporting, and watched state. Two optional
-sources enrich it:
+Vixeo connects directly to your Jellyfin server, so signing in, browsing your
+libraries, tracking playback and remembering what you've watched all work from
+the library you already have. When you're ready for more, two optional sources
+can enrich your experience.
 
 | Concern | Source | Code |
 |---|---|---|
