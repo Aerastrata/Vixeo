@@ -20,11 +20,10 @@
   <img src="docs/screenshots/01-home-spotlight.jpg" alt="Vixeo home screen spotlight" width="100%">
 </p>
 
-Vixeo is a media client for your own Jellyfin server, designed for the couch:
-full-bleed artwork, a single white focus that's easy to follow from across the
-room, and navigation built entirely around a TV remote. It plays your library
-with a native hardware video path. It can also browse and request titles you
-don't own yet through Seerr.
+Self-hosting your media shouldn't mean putting up with a worse experience than
+the big streaming services. Vixeo is a Jellyfin front end built to close that
+gap: cinematic browsing, per-profile recommendations, one-tap requests, and
+playback that picks up on whatever screen you sit down at.
 
 An optional companion server plugin, **Vixeo.Server**, adds settings that
 follow you between devices, live watch progress, server-side ratings, and a
