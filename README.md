@@ -20,14 +20,20 @@
   <img src="docs/screenshots/01-home-spotlight.jpg" alt="Vixeo home screen spotlight" width="100%">
 </p>
 
-Self-hosting your media shouldn't mean putting up with a worse experience than
-the big streaming services. Vixeo is a Jellyfin front end built to close that
-gap: cinematic browsing, per-profile recommendations, one-tap requests, and
-playback that picks up on whatever screen you sit down at.
+## Your media, your server, a first-class experience
 
-An optional companion server plugin, **Vixeo.Server**, adds settings that
-follow you between devices, live watch progress, server-side ratings, and a
-Seerr proxy that keeps API keys off the client.
+You built your own library, and you deserve to enjoy it in style. Vixeo is a
+Jellyfin front end that brings the polish of the big streaming services to your
+self-hosted collection. Browse with a cinematic feel, discover picks tailored to
+each profile, request something new with one tap, and pick up where you left off
+on whatever screen you sit down at.
+
+### Want even more? Add Vixeo.Server
+
+Our optional companion server plugin makes Vixeo feel even more like yours. Your
+settings follow you between devices, your watch progress updates live, and your
+ratings are saved on your server. Its built-in Seerr proxy also keeps your API
+keys off your devices, giving you added peace of mind.
 
 ## Screenshots
 
