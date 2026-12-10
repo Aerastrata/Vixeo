@@ -97,7 +97,7 @@ at an early stage, and this is just the beginning.
 
 Vixeo connects directly to your Jellyfin server, so signing in, browsing your
 libraries, tracking playback and remembering what you've watched all work from
-the library you already have. When you're ready for more, two optional sources
+the library you already have. When you're ready for more, a few optional sources
 can enrich your experience.
 
 | Concern | Source | Code |
