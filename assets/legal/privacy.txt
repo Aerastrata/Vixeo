@@ -1,0 +1,78 @@
+VIXEO PRIVACY POLICY
+
+Last updated: 15 September 2026
+
+
+THE SHORT VERSION
+
+Vixeo is a client for a Jellyfin server that you or someone you know runs.
+It has no back end of its own, no accounts of its own, and no analytics. It
+collects nothing about you, and it sends nothing anywhere you have not
+pointed it at yourself.
+
+
+WHAT IS STORED ON THIS DEVICE
+
+Vixeo keeps the following in this device's own private app storage. None of
+it leaves the device except as described under "Where data goes" below.
+
+  - The address of your Jellyfin server and the access token it issued when
+    you signed in. The token is what keeps you signed in; it is not your
+    password, and your password is never written to disk.
+  - Your display name, chosen avatar, position in the profile grid, maximum
+    content rating and PIN, if you set one. These are Vixeo's own cosmetic
+    settings and are never sent to Jellyfin.
+  - Your playback, accessibility and discovery preferences.
+  - The API keys you enter under Settings, if you enter any.
+  - A cache of artwork and of the metadata behind the rows you have browsed,
+    so the app opens quickly. Clearing the app's storage removes it.
+
+The profile PIN is a local convenience for keeping one profile's library out
+of sight on a shared television. It is stored in plain text on this device
+and is not a security control. Do not treat it as one.
+
+
+WHERE DATA GOES
+
+  - Your Jellyfin server. Everything you would expect a media client to
+    send: sign-in, what you play, how far through it you are, and what you
+    mark as watched or add to your list. Your server is the only place your
+    viewing activity is recorded. What that server does with it is governed
+    by whoever runs it, not by this app.
+  - themoviedb.org, when a title needs artwork the server does not have.
+    This request carries the title being looked up and the API key in use.
+    Vixeo ships with a shared key; you may replace it with your own under
+    Settings > Discovery.
+  - Your Seerr server, if you configure one under Settings > Discovery, for
+    browsing and requesting titles. If you do not configure one, Vixeo never
+    contacts it, and you can remove the Discover tab entirely.
+  - YouTube, when you play a trailer that your server does not hold a file
+    for. The trailer is resolved on this device.
+
+There is no other destination. Vixeo contains no advertising, no tracking
+SDK, no crash reporter and no telemetry of any kind. Nothing is sent to the
+author of this app, because there is nowhere for it to be sent.
+
+
+CHILDREN
+
+Vixeo shows whatever your Jellyfin server holds. The maximum content rating
+and the PIN, both under the profile editor, are the controls it offers for
+limiting that. They act on this device only.
+
+
+YOUR CHOICES
+
+  - Signing out removes this device's saved session for that account.
+  - Clearing the app's storage from the system settings removes everything
+    listed above, including the cache.
+  - Deleting your Jellyfin account, and anything your server has recorded
+    about your viewing, is done on the server. This app cannot do it for you.
+
+
+THIS DOCUMENT
+
+Vixeo is free software released under the GNU General Public License,
+version 3. You can read the licence under Settings > Privacy & Legal. If you
+are running a modified build, the policy above describes the original source
+and may no longer be accurate for what you are holding.

@@ -1,0 +1,13 @@
+---
+name: "Vixeo"
+guid: "b0f3b9d2-6e3a-4c7a-9d3e-1f2a3b4c5d6e"
+version: "0.2.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Companion server for the Vixeo client."
+description: >
+  Account-wide preference sync and live watch data for the Vixeo media client.
+category: "General"
+owner: "vixeo"
+artifacts:
+  - "Vixeo.Server.dll"

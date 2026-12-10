@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <RootNamespace>Vixeo.Server</RootNamespace>
+    <AssemblyName>Vixeo.Server</AssemblyName>
+    <!-- Pin to the EXACT Jellyfin version your server runs. Jellyfin binds plugin
+         assemblies by exact version with no redirects, so a floating patch (e.g.
+         10.11.11 against a 10.11.8 host) fails to load. -->
+    <JellyfinVersion>12.4.0</JellyfinVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Jellyfin.Controller transitively brings in Common/Model, the ASP.NET
+         Core abstractions and the session/library APIs we hook into. -->
+    <PackageReference Include="Jellyfin.Controller" Version="$(JellyfinVersion)" />
+    <PackageReference Include="Jellyfin.Model" Version="$(JellyfinVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The dashboard config page is served straight from the assembly. -->
+    <EmbeddedResource Include="Configuration/configPage.html" />
+  </ItemGroup>
+
+</Project>

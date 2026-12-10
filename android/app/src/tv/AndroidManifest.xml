@@ -1,0 +1,17 @@
+<!-- Merged over src/main for the `tv` flavor only: what makes this the
+     Android TV / Google TV app rather than the phone app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Advertise leanback so the app is installable and navigable on TV
+         devices, without requiring it (it still runs on a tablet). -->
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+
+    <application android:banner="@drawable/banner">
+        <activity android:name=".MainActivity">
+            <!-- Show on the Android TV / Google TV home screen -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

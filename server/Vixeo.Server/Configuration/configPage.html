@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Vixeo</title>
+</head>
+<body>
+<div id="VixeoConfigPage" data-role="page" class="page type-interior pluginConfigurationPage">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="VixeoConfigForm">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Vixeo companion</h2>
+                    <p class="fieldDescription">
+                        Account-wide preference sync and live watch data for the Vixeo client.
+                    </p>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="BroadcastPlaybackProgress" />
+                        <span>Broadcast live playback progress</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Push progress ticks to a user's other devices in real time. Start and
+                        stop are always sent regardless of this setting.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="ProgressThrottleSeconds">
+                        Progress throttle (seconds)
+                    </label>
+                    <input is="emby-input" type="number" id="ProgressThrottleSeconds" min="1" max="60" />
+                    <div class="fieldDescription">Minimum spacing between progress events per session.</div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="SyncKeepAliveSeconds">
+                        Sync keep-alive (seconds)
+                    </label>
+                    <input is="emby-input" type="number" id="SyncKeepAliveSeconds" min="5" max="120" />
+                    <div class="fieldDescription">Idle heartbeat interval for the live sync stream.</div>
+                </div>
+
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Seerr</h2>
+                    <p class="fieldDescription">
+                        Proxy Jellyseerr/Overseerr through the plugin so the client never holds the
+                        API key. Leave the URL blank to disable.
+                    </p>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="SeerrUrl">Seerr URL</label>
+                    <input is="emby-input" type="url" id="SeerrUrl" placeholder="https://seerr.example.com" />
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="SeerrApiKey">Seerr API key</label>
+                    <input is="emby-input" type="password" id="SeerrApiKey" autocomplete="off" />
+                    <div class="fieldDescription">
+                        Use an admin key so requests can be attributed to the right user.
+                    </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="AttributeRequestsToUser" />
+                        <span>Attribute requests to the signed-in user (SSO)</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Stamp proxied requests with the Seerr user linked to the calling Jellyfin
+                        account, so quotas and approvals belong to that person, not the key owner.
+                    </div>
+                </div>
+
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Ratings</h2>
+                    <p class="fieldDescription">
+                        Aggregated IMDb / Rotten Tomatoes / Metacritic ratings via MDBList,
+                        cached server-side. Leave blank to disable.
+                    </p>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="MdbListApiKey">MDBList API key</label>
+                    <input is="emby-input" type="password" id="MdbListApiKey" autocomplete="off" />
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="RatingsCacheMinutes">
+                        Ratings cache (minutes)
+                    </label>
+                    <input is="emby-input" type="number" id="RatingsCacheMinutes" min="1" />
+                </div>
+
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Theme</h2>
+                    <p class="fieldDescription">
+                        Optional JSON theme document served to the client. Leave blank to use the
+                        built-in look.
+                    </p>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="ThemeJson">Theme JSON</label>
+                    <textarea is="emby-textarea" id="ThemeJson" rows="6"
+                              placeholder='{ "accent": "#7C4DFF" }'></textarea>
+                </div>
+
+                <button is="emby-button" type="submit" class="raised button-submit block">
+                    <span>Save</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = 'b0f3b9d2-6e3a-4c7a-9d3e-1f2a3b4c5d6e';
+
+            document.querySelector('#VixeoConfigPage').addEventListener('viewshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    document.querySelector('#BroadcastPlaybackProgress').checked = config.BroadcastPlaybackProgress;
+                    document.querySelector('#ProgressThrottleSeconds').value = config.ProgressThrottleSeconds;
+                    document.querySelector('#SyncKeepAliveSeconds').value = config.SyncKeepAliveSeconds;
+                    document.querySelector('#SeerrUrl').value = config.SeerrUrl || '';
+                    document.querySelector('#SeerrApiKey').value = config.SeerrApiKey || '';
+                    document.querySelector('#AttributeRequestsToUser').checked = config.AttributeRequestsToUser;
+                    document.querySelector('#MdbListApiKey').value = config.MdbListApiKey || '';
+                    document.querySelector('#RatingsCacheMinutes').value = config.RatingsCacheMinutes;
+                    document.querySelector('#ThemeJson').value = config.ThemeJson || '';
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#VixeoConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    config.BroadcastPlaybackProgress = document.querySelector('#BroadcastPlaybackProgress').checked;
+                    config.ProgressThrottleSeconds = parseInt(document.querySelector('#ProgressThrottleSeconds').value, 10);
+                    config.SyncKeepAliveSeconds = parseInt(document.querySelector('#SyncKeepAliveSeconds').value, 10);
+                    config.SeerrUrl = document.querySelector('#SeerrUrl').value.trim();
+                    config.SeerrApiKey = document.querySelector('#SeerrApiKey').value;
+                    config.AttributeRequestsToUser = document.querySelector('#AttributeRequestsToUser').checked;
+                    config.MdbListApiKey = document.querySelector('#MdbListApiKey').value;
+                    config.RatingsCacheMinutes = parseInt(document.querySelector('#RatingsCacheMinutes').value, 10);
+                    config.ThemeJson = document.querySelector('#ThemeJson').value;
+                    ApiClient.updatePluginConfiguration(pluginId, config).then(Dashboard.processPluginConfigurationUpdateResult);
+                });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
